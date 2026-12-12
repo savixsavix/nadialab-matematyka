@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#6246e8">
-  <title>NadiaLab — Matematyka</title>
+  <title>NadiaLab — Misje z Iskierką</title>
   <link rel="stylesheet" href="mobile.css?v=20260907-math">
+  <link rel="stylesheet" href="subjects.css">
 </head>
 <body>
   <main>
     <header><span class="brand">NadiaLab</span><span class="avatar">🌟</span></header>
     <section class="view active" id="home">
-      <div class="dragon welcome" role="img" aria-label="Iskierka w powitalnej pozie z uniesioną łapką"></div><h1>Cześć, Nadia!<br>Gotowa na małą misję?</h1><p class="muted">Iskierka jest gotowa na wyprawę po Ułamkowej Wyspie.</p>
-      <div class="streak"><span>🌟 Twoja wyprawa</span><span id="done-count">0/4 misje</span></div>
-      <div class="mission"><div class="eyebrow">Matematyka · klasa 6</div><h2>Wyspa Liczb</h2><p>Wybierz przystanek. Każda mała misja przybliża nas do skarbu!</p><button class="primary" data-view="map">Otwórz mapę misji</button></div>
+      <div class="dragon welcome" role="img" aria-label="Iskierka w powitalnej pozie z uniesioną łapką"></div><h1>Cześć, Nadia!<br>Gotowa na małą misję?</h1><p class="muted">Co dziś poćwiczymy?</p>
+      <div id="subjects"><button class="subject" data-view="map"><strong>Matematyka</strong><small>Wyspa Liczb · <span id="done-count"></span></small></button></div>
       <p class="tip" id="storage-note">Ukończone misje i powtórki zapisują się w tej przeglądarce.</p>
     </section>
     <section class="view" id="map"><h1>Wyspa Liczb</h1><p class="muted">Liczby naturalne i ułamki · wybierz swoją misję</p><div id="mission-map"></div><p class="tip">Możesz ćwiczyć w dowolnej kolejności i wracać do każdej misji.</p></section>
@@ -27,7 +27,8 @@
       <h1>Powtórki</h1><p class="muted">Tu wracają tematy, które warto jeszcze utrwalić.</p>
       <div id="review-list"><div class="review"><strong>Jeszcze nic tutaj nie ma</strong><p>Po misji pojawią się tylko zadania wymagające powtórki.</p></div></div>
     </section>
-    <nav><button class="on" data-view="home">⌂<br>Dzisiaj</button><button data-view="map">✦<br>Mapa misji</button><button data-view="review">↻<br>Powtórki</button></nav>
+    <section class="view" id="english"></section>
+    <nav><button class="on" data-view="home">⌂<br>Dzisiaj</button><button data-view="map">✦<br>Matematyka</button><button data-view="review">↻<br>Powtórki z matmy</button></nav>
   </main>
   <script>
     const questions = [
@@ -46,5 +47,7 @@
   </script>
   <script src="lessons.js"></script>
   <script src="app.js?v=20260907-math"></script>
+  <script src="technology.js"></script>
+  <script src="subjects.js"></script>
 </body>
 </html>
