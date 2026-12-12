@@ -42,15 +42,46 @@
     const percent=()=>Math.round(100*learned()/words.length);
     const refresh=addSubject('Angielski',()=>unit.title+' · '+percent()+'%',menu);
     refresh();
-    function screen(html,back){
+    const player = new Audio();
+    let active;
+    function clearPlaying(){
+      active?.classList.remove('playing');
+      active=null;
+    }
+    function stopAudio(){
+      player.pause();
+      clearPlaying();
       window.speechSynthesis?.cancel();
+    }
+    player.onended=clearPlaying;
+    window.addEventListener('pagehide',stopAudio);
+    panel.addEventListener('click',event=>{
+      const button=event.target.closest('[data-say],[data-uk]');
+      if(!button || !panel.contains(button)) return;
+      stopAudio();
+      $('#voice-note').textContent='';
+      if(button.hasAttribute('data-say')) return speak(words[button.dataset.say]);
+      const clip=window.technologyUK?.[words[button.dataset.uk][0]];
+      const fail=()=>{
+        clearPlaying();
+        $('#voice-note').textContent='Nie udało się odtworzyć nagrania. Spróbuj pierwszego głośnika.';
+        $('#voice-note').scrollIntoView?.({block:'nearest'});
+      };
+      if(!clip) return fail();
+      active=button;
+      button.classList.add('playing');
+      player.src='data:audio/mpeg;base64,'+clip;
+      player.play().catch(e=>{if(e.name!=='AbortError' && active===button) fail();});
+    });
+    function screen(html,back){
+      stopAudio();
       showView('english');
       panel.innerHTML=`<div class="row"><button id="en-back">← ${back?'Angielski':'Start'}</button>
         <strong class="progress">${unit.title}</strong></div>${html}
         <p role="status" class="tip" id="voice-note"></p><p class="tip">${warning}</p>`;
       panel.scrollTop=0;
       $('#en-back').onclick=back || (()=>showView('home'));
-      panel.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(words[b.dataset.say]));
+
     }
     function speak(w){
         const synth=window.speechSynthesis;
@@ -62,7 +93,10 @@
         msg.onerror=e=>{if(!['canceled','interrupted'].includes(e.error)) fail();};
         synth.speak(msg);
     }
-    const audio=(w,short=false)=>`<button type="button" aria-label="Posłuchaj wymowy" data-say="${words.indexOf(w)}">🔊${short?'':' Posłuchaj'}</button>`;
+    const audio=(w,short=false)=>`<div class="voice-pair">
+      <button type="button" aria-label="Posłuchaj wymowy urządzenia" data-say="${words.indexOf(w)}">🔊${short?'':' Posłuchaj'}</button>
+      ${window.technologyUK?.[w[0]]?`<button type="button" aria-label="Posłuchaj brytyjskiej wymowy" data-uk="${words.indexOf(w)}">🇬🇧 🔊${short?'':' UK'}</button>`:''}
+    </div>`;
     const pool=()=>lesson<0?words:unit.lessons[lesson].words;
     function menu(){
       const tile=m=>`<button data-mode="${m}" class="${m==='exam'?'go wide':''}">${modes[m][0]}<small>${m==='exam'?' · '+words.length+' słowa':modes[m][1]}</small></button>`;
@@ -82,7 +116,7 @@
     const entries=list=>list.map(w=>`<div class="row entry"><div><strong>${progress(w).run>=2?'⭐ ':''}${w[1-target]}</strong><p class="muted">${w[target]}</p></div>${audio(w,true)}</div>`).join('');
     function begin(mode){
       if(mode==='list'){
-        screen('<h1>Słowniczek</h1>'+unit.lessons.filter((_,i)=>lesson<0||lesson===i).map(l=>'<h2>'+l.title+'</h2>'+entries(l.words)).join(''),menu);
+        screen('<h1>Słowniczek</h1><p class="muted">🔊 Głos urządzenia · 🇬🇧 🔊 Wymowa brytyjska</p>'+unit.lessons.filter((_,i)=>lesson<0||lesson===i).map(l=>'<h2>'+l.title+'</h2>'+entries(l.words)).join(''),menu);
         return;
       }
       let queue=shuffle(mode==='exam'?words:pool());
@@ -114,12 +148,7 @@
         <div class="answers" id="actions">${controls}</div></div>`,menu);
       if(mode==='flash') $('#flip').onclick=()=>{
         $('#actions').innerHTML=`<h2>${w[to]}</h2><div class="row"><button id="again">Powtórzę</button><button class="go" id="know">Umiem!</button></div>`;
-        if(!to){
-          const sound=document.createElement('button');
-          sound.textContent='🔊 Posłuchaj';
-          sound.onclick=()=>speak(w);
-          $('#actions').prepend(sound);
-        }
+        if(!to) $('#actions').insertAdjacentHTML('afterbegin',audio(w));
         $('#again').onclick=()=>grade(false);
         $('#know').onclick=()=>grade(true);
       };

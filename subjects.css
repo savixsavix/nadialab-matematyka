@@ -27,3 +27,10 @@
 @media(prefers-reduced-motion:no-preference){
  #english .dragon { animation:welcome-zoom 5s ease-in-out infinite; }
 }
+#english .voice-pair { display:flex; gap:5px; align-items:center; justify-content:center; }
+#english .entry .voice-pair { flex:none; }
+#english .entry > div:first-child { min-width:0; overflow-wrap:anywhere; }
+#english .voice-pair button { padding:8px; min-width:44px; white-space:nowrap; }
+#english .voice-pair [data-uk] { background:#e2f5ff; color:#155076; }
+#english .voice-pair .playing { box-shadow:inset 0 0 0 2px var(--purple); }
+@media(max-width:355px){ #english .entry .voice-pair { flex-direction:column; } }
