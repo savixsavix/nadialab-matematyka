@@ -37,10 +37,16 @@ function save() {
   catch { $('#storage-note').textContent='Zapis jest niedostępny. Postęp zostanie zachowany tylko do zamknięcia strony.'; }
 }
 function showView(id) {
+  const previous = document.querySelector('.view.active');
+  if (previous && previous.id !== id) previous.dispatchEvent(new Event('viewleave'));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===id || (['intro','quiz','complete'].includes(id)&&b.dataset.view==='map')));
   if(id==='map'||id==='home') renderMap();
   if(id==='review') renderReview();
+  if (id === 'home' && previous?.id !== 'home') {
+    $('#home').scrollTop = 0;
+    $('#home h1').focus({preventScroll:true});
+  }
   window.scrollTo(0,0);
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));

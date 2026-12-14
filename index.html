@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#6246e8">
   <title>NadiaLab — Misje z Iskierką</title>
-  <link rel="stylesheet" href="mobile.css?v=20260907-math">
-  <link rel="stylesheet" href="subjects.css?v=polski1">
+  <link rel="stylesheet" href="mobile.css?v=home2">
+  <link rel="stylesheet" href="subjects.css?v=iskierka2">
 </head>
 <body>
   <main>
-    <header><span class="brand">NadiaLab</span><span class="avatar">🌟</span></header>
+    <header><button type="button" class="brand" data-view="home" aria-label="NadiaLab – menu główne">NadiaLab</button><span class="avatar">🌟</span></header>
     <section class="view active" id="home">
-      <div class="dragon welcome" role="img" aria-label="Iskierka w powitalnej pozie z uniesioną łapką"></div><h1>Cześć, Nadia!<br>Gotowa na małą misję?</h1><p class="muted">Co dziś poćwiczymy?</p>
+      <div class="dragon welcome" role="img" aria-label="Iskierka w powitalnej pozie z uniesioną łapką"></div><h1 tabindex="-1">Cześć, Nadia!<br>Gotowa na małą misję?</h1><p class="muted">Co dziś poćwiczymy?</p>
       <div id="subjects"><button class="subject" data-view="map"><strong>Matematyka</strong><small>Wyspa Liczb · <span id="done-count"></span></small></button></div>
       <p class="tip" id="storage-note">Ukończone misje i powtórki zapisują się w tej przeglądarce.</p>
     </section>
@@ -47,10 +47,10 @@
     window.fractionQuestions = questions;
   </script>
   <script src="lessons.js"></script>
-  <script src="app.js?v=20260907-math"></script>
+  <script src="app.js?v=home2"></script>
   <script src="technology.js"></script>
   <script src="technology-uk.js"></script>
-  <script src="subjects.js?v=polski1"></script>
+  <script src="subjects.js?v=iskierka2"></script>
   <script src="czesci-mowy.js?v=1"></script>
   <script src="polski.js?v=1"></script>
 </body>

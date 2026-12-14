@@ -56,6 +56,7 @@
     }
     player.onended=clearPlaying;
     window.addEventListener('pagehide',stopAudio);
+    panel.addEventListener('viewleave',stopAudio);
     panel.addEventListener('click',event=>{
       const button=event.target.closest('[data-say],[data-uk]');
       if(!button || !panel.contains(button)) return;

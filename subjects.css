@@ -11,10 +11,24 @@
 :is(#english,#polish) .tiles button { min-height:64px; }
 :is(#english,#polish) .tiles small { display:block; font-size:12px; margin-top:4px; font-weight:500; }
 #english input,#english select { display:block; width:100%; min-height:48px; padding:10px; font:inherit; font-size:16px; border:1px solid #ccc5ee; border-radius:14px; background:white; color:var(--ink); margin:7px 0; }
-:is(#english,#polish) .dragon { height:clamp(90px,22dvh,245px); margin:10px auto; background-image:url('assets/iskierka-think.webp'); }
-:is(#english,#polish) .welcome { background-image:url('assets/iskierka-welcome.webp'); height:clamp(72px,16dvh,180px); }
-:is(#english,#polish) .celebrate { background-image:url('assets/iskierka-happy.webp'); }
-:is(#english,#polish) .kind { background-image:url('assets/iskierka-sad.webp'); }
+/* Both costume sheets use the same positions: welcome, think, celebrate, kind. */
+#english { --costume:url('assets/iskierka-angielski.webp'); }
+#polish { --costume:url('assets/iskierka-polski.webp'); }
+:is(#english,#polish) .dragon {
+  --pose-size:clamp(90px,22dvh,245px);
+  width:var(--pose-size);
+  height:var(--pose-size);
+  margin:10px auto;
+  background-image:var(--costume);
+  background-size:200% 200%;
+}
+:is(#english,#polish) .dragon.welcome {
+  --pose-size:clamp(72px,16dvh,180px);
+  background-position:0 0;
+}
+:is(#english,#polish) .dragon.think { background-position:100% 0; }
+:is(#english,#polish) .dragon.celebrate { background-position:0 100%; }
+:is(#english,#polish) .dragon.kind { background-position:100% 100%; }
 :is(#english,#polish) .card { margin:10px 0; text-align:center; }
 :is(#english,#polish) .card button,:is(#english,#polish) .wide { width:100%; }
 :is(#english,#polish) .good { background:#effaf1; color:#17542a; border-color:#85c799; }
@@ -36,9 +50,11 @@
 @media(max-width:355px){ #english .entry .voice-pair { flex-direction:column; } }
 
 #subjects .polish-subject { background:#eeeafd; color:#4936ac; }
-#polish .dragon { width:100%; }
-#polish .helping { background-image:url('assets/iskierka-help.webp'); }
-#polish .dragon:not(.welcome) { height:clamp(72px,14dvh,140px); }
+#polish .dragon.helping {
+  background-image:url('assets/iskierka-polski-podpowiedz.webp');
+  background-size:contain;
+}
+#polish .dragon:not(.welcome) { --pose-size:clamp(72px,14dvh,140px); }
 #polish .card { text-align:left; }
 #polish .question { font-size:21px; }
 #polish .answers button { text-align:left; }
