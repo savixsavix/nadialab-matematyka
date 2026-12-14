@@ -1,31 +1,31 @@
 #subjects { margin:10px 0; }
 #subjects button { border-radius:20px; padding:18px; position:relative; }
 #subjects button:after { content:'→'; position:absolute; right:18px; top:30%; font-size:23px; }
-#subjects button:nth-child(2),#english .go { background:var(--purple); color:white; }
+#subjects button:nth-child(2),:is(#english,#polish) .go { background:var(--purple); color:white; }
 #subjects button:nth-child(2) small { color:#eeeaff; }
-#home.active ~ nav, #english.active ~ nav { display:none; }
-#english > * { flex-shrink:0; }
-#english .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-#english .tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:12px 0; }
-#english button { color:#4936ac; background:var(--pale); overflow-wrap:anywhere; }
-#english .tiles button { min-height:64px; }
-#english .tiles small { display:block; font-size:12px; margin-top:4px; font-weight:500; }
+#home.active ~ nav, :is(#english,#polish).active ~ nav { display:none; }
+:is(#english,#polish) > * { flex-shrink:0; }
+:is(#english,#polish) .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+:is(#english,#polish) .tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:12px 0; }
+:is(#english,#polish) button { color:#4936ac; background:var(--pale); overflow-wrap:anywhere; }
+:is(#english,#polish) .tiles button { min-height:64px; }
+:is(#english,#polish) .tiles small { display:block; font-size:12px; margin-top:4px; font-weight:500; }
 #english input,#english select { display:block; width:100%; min-height:48px; padding:10px; font:inherit; font-size:16px; border:1px solid #ccc5ee; border-radius:14px; background:white; color:var(--ink); margin:7px 0; }
-#english .dragon { height:clamp(90px,22dvh,245px); margin:10px auto; background-image:url('assets/iskierka-think.webp'); }
-#english .welcome { background-image:url('assets/iskierka-welcome.webp'); height:clamp(72px,16dvh,180px); }
-#english .celebrate { background-image:url('assets/iskierka-happy.webp'); }
-#english .kind { background-image:url('assets/iskierka-sad.webp'); }
-#english .card { margin:10px 0; text-align:center; }
-#english .card button,#english .wide { width:100%; }
-#english .good { background:#effaf1; color:#17542a; border-color:#85c799; }
-#english .retry { background:#fff2f0; color:#84261f; border-color:#e3a099; }
+:is(#english,#polish) .dragon { height:clamp(90px,22dvh,245px); margin:10px auto; background-image:url('assets/iskierka-think.webp'); }
+:is(#english,#polish) .welcome { background-image:url('assets/iskierka-welcome.webp'); height:clamp(72px,16dvh,180px); }
+:is(#english,#polish) .celebrate { background-image:url('assets/iskierka-happy.webp'); }
+:is(#english,#polish) .kind { background-image:url('assets/iskierka-sad.webp'); }
+:is(#english,#polish) .card { margin:10px 0; text-align:center; }
+:is(#english,#polish) .card button,:is(#english,#polish) .wide { width:100%; }
+:is(#english,#polish) .good { background:#effaf1; color:#17542a; border-color:#85c799; }
+:is(#english,#polish) .retry { background:#fff2f0; color:#84261f; border-color:#e3a099; }
 #english .entry { padding:10px 4px; border-bottom:1px solid var(--line); }
 #english .entry button { flex:none; }
-#english .tip { font-size:13px; }
-#english .answers { margin-top:10px; }
-#english .question { font-size:24px; margin:12px 0; }
+:is(#english,#polish) .tip { font-size:13px; }
+:is(#english,#polish) .answers { margin-top:10px; }
+:is(#english,#polish) .question { font-size:24px; margin:12px 0; }
 @media(prefers-reduced-motion:no-preference){
- #english .dragon { animation:welcome-zoom 5s ease-in-out infinite; }
+ :is(#english,#polish) .dragon { animation:welcome-zoom 5s ease-in-out infinite; }
 }
 #english .voice-pair { display:flex; gap:5px; align-items:center; justify-content:center; }
 #english .entry .voice-pair { flex:none; }
@@ -34,3 +34,23 @@
 #english .voice-pair [data-uk] { background:#e2f5ff; color:#155076; }
 #english .voice-pair .playing { box-shadow:inset 0 0 0 2px var(--purple); }
 @media(max-width:355px){ #english .entry .voice-pair { flex-direction:column; } }
+
+#subjects .polish-subject { background:#eeeafd; color:#4936ac; }
+#polish .dragon { width:100%; }
+#polish .helping { background-image:url('assets/iskierka-help.webp'); }
+#polish .dragon:not(.welcome) { height:clamp(72px,14dvh,140px); }
+#polish .card { text-align:left; }
+#polish .question { font-size:21px; }
+#polish .answers button { text-align:left; }
+#polish input { display:block; width:100%; min-height:48px; padding:10px; font:inherit; font-size:16px; border:1px solid #ccc5ee; border-radius:14px; margin-bottom:8px; }
+#polish .hint { margin-bottom:10px; }
+#polish .card .words button { width:auto; }
+#polish .words { display:flex; flex-wrap:wrap; gap:7px; margin:9px 0; }
+#polish .words button { background:var(--pale); }
+#polish .words button:disabled, #polish .go:disabled { opacity:.5; }
+#polish .sentence { border:1px solid var(--line); border-radius:14px; padding:8px; min-height:62px; align-items:center; }
+#polish details { margin:8px 0; padding:0 12px; }
+#polish summary { cursor:pointer; padding:13px 0; min-height:44px; font-weight:800; }
+#polish .flash-controls { margin-top:12px; }
+#polish .flash-controls button { flex:1; }
+#polish .flash-controls button:disabled { opacity:.5; }

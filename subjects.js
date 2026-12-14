@@ -26,6 +26,7 @@
     $('#subjects').append(button);
     return () => button.querySelector('small').textContent=detail();
   }
+  window.subjectUI = {shuffle, dragon, bar, addSubject};
   function vocabulary(unit){
     const words=unit.lessons.flatMap(l=>l.words);
     const key='nadialab-english-'+unit.id+'-v1';
